@@ -1,0 +1,276 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 테마 CSS 변수 */
+:root {
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f3f4f6;
+  --color-bg-tertiary: #e5e7eb;
+  --color-text-primary: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #9ca3af;
+  --color-border: #e5e7eb;
+  --color-card-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+  --color-bg-primary: #0f172a;
+  --color-bg-secondary: #1e293b;
+  --color-bg-tertiary: #334155;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #64748b;
+  --color-border: #334155;
+  --color-card-bg: #1e293b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Noto Sans KR", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-primary-600 to-sky-600 text-white font-bold rounded-full hover:shadow-2xl hover:scale-105 transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-bold rounded-full hover:bg-white/10 transition-all duration-300;
+  }
+
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-4;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-600 to-sky-600 dark:from-primary-400 dark:to-sky-400 bg-clip-text text-transparent;
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .animate-scroll {
+    animation: scroll 35s linear infinite;
+  }
+
+  .animate-scroll:hover {
+    animation-play-state: paused;
+  }
+
+  .animate-marquee {
+    animation: scroll 30s linear infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+}
+
+/* 햄버거 버튼 - 언디자이닝 스타일 */
+.hamburger {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.hamburger:hover {
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+  transform: scale(1.05);
+}
+
+.hamburger:active {
+  transform: scale(0.95);
+}
+
+/* 햄버거 라인 호버 효과 - 중간 라인이 확장 */
+.hamburger:hover span:nth-child(2) {
+  width: 1.5rem !important;
+  transform: translateX(0) translateY(-50%) !important;
+}
+
+/* 풀스크린 네비게이션 */
+.nav-fullscreen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+      circle at 20% 80%,
+      rgba(20, 184, 166, 0.15) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(6, 182, 212, 0.15) 0%,
+      transparent 50%
+    );
+  pointer-events: none;
+}
+
+/* 메뉴 아이템 호버 글로우 효과 */
+.nav-fullscreen a:hover {
+  text-shadow: 0 0 30px rgba(20, 184, 166, 0.5);
+}
+
+/* 닫기 버튼 호버 효과 */
+.close-btn {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.close-btn:hover {
+  box-shadow: 0 8px 30px rgba(20, 184, 166, 0.3);
+}
+
+.close-btn:active {
+  transform: scale(0.95);
+}
+
+/* 닫기 버튼 X 회전 애니메이션 */
+.close-btn:hover span:first-child {
+  animation: closeRotate1 0.3s ease-out forwards;
+}
+
+.close-btn:hover span:nth-child(2) {
+  animation: closeRotate2 0.3s ease-out forwards;
+}
+
+@keyframes closeRotate1 {
+  0% {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1.2);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1);
+  }
+}
+
+@keyframes closeRotate2 {
+  0% {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(-45deg) scale(1.2);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+  }
+}
+
+/* 드롭다운 메뉴 애니메이션 */
+.nav-fullscreen button:focus {
+  outline: none;
+}
+
+/* 테마 토글 버튼 스타일 */
+.theme-toggle-btn {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle-btn:hover {
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+  transform: scale(1.05);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+/* 테마 전환 시 아이콘 애니메이션 */
+.theme-toggle-btn svg {
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.theme-toggle-btn:hover svg {
+  transform: rotate(15deg);
+}
+
+/* 다크 모드 전환 애니메이션 */
+* {
+  transition-property: background-color, border-color, color;
+  transition-timing-function: ease-in-out;
+  transition-duration: 0.15s;
+}
+
+/* 다크 모드 공통 스타일 */
+[data-theme="dark"] .bg-white {
+  background-color: rgb(17 24 39);
+}
+
+[data-theme="dark"] .bg-gray-50 {
+  background-color: rgb(31 41 55);
+}
+
+[data-theme="dark"] .text-gray-900 {
+  color: rgb(255 255 255);
+}
+
+[data-theme="dark"] .text-gray-800 {
+  color: rgb(243 244 246);
+}
+
+[data-theme="dark"] .text-gray-700 {
+  color: rgb(229 231 235);
+}
+
+[data-theme="dark"] .text-gray-600 {
+  color: rgb(209 213 219);
+}
+
+[data-theme="dark"] .text-gray-500 {
+  color: rgb(156 163 175);
+}
+
+[data-theme="dark"] .border-gray-100 {
+  border-color: rgb(55 65 81);
+}
+
+[data-theme="dark"] .border-gray-200 {
+  border-color: rgb(55 65 81);
+}
+
+[data-theme="dark"] .hover\:bg-gray-50:hover {
+  background-color: rgb(55 65 81);
+}
+
+[data-theme="dark"] .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3),
+    0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,10 @@
+# robots.txt for premiumweb.kr
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://premiumweb.kr/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 1
+
