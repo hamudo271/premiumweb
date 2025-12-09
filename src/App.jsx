@@ -7,8 +7,8 @@ import ServiceWeb from './pages/ServiceWeb'
 import ServiceRenewal from './pages/ServiceRenewal'
 import ServiceManage from './pages/ServiceManage'
 import Portfolio from './pages/Portfolio'
-import ProposalAd from './pages/ProposalAd'
-import ProposalEvent from './pages/ProposalEvent'
+import ProposalShopping from './pages/ProposalShopping'
+import ProposalHospital from './pages/ProposalHospital'
 import Store from './pages/Store'
 import StoreAddon from './pages/StoreAddon'
 import Faq from './pages/Faq'
@@ -27,8 +27,8 @@ function App() {
           <Route path="/service-renewal" element={<ServiceRenewal />} />
           <Route path="/service-manage" element={<ServiceManage />} />
           <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/proposal-ad" element={<ProposalAd />} />
-          <Route path="/proposal-event" element={<ProposalEvent />} />
+          <Route path="/proposal-shopping" element={<ProposalShopping />} />
+          <Route path="/proposal-hospital" element={<ProposalHospital />} />
           <Route path="/store" element={<Store />} />
           <Route path="/store-addon" element={<StoreAddon />} />
           <Route path="/faq" element={<Faq />} />

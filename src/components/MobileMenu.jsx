@@ -7,7 +7,7 @@ function MobileMenu({ isOpen, onClose }) {
     { to: "/service-renewal", label: "홈페이지 리뉴얼" },
     { to: "/service-manage", label: "관리 대행" },
     { to: "/portfolio", label: "포트폴리오" },
-    { to: "/store", label: "스토어" },
+    { to: "/store", label: "패키지" },
     { to: "/faq", label: "고객지원" },
     { to: "/column", label: "칼럼" },
     { to: "/contact", label: "문의하기" },
